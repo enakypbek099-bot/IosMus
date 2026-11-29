@@ -76,7 +76,12 @@ fun MainScreen(lib: Library, player: PlayerController) {
                             onAdd = { addMusic() },
                             onOpenArtist = { artist = it },
                             onPlay = { l, i -> player.play(l, i) },
-                        )
+                        )                Tab.Search -> SearchScreen(
+                    tracks = tracks, currentId = player.currentId,
+                    bottomPad = bottomPad,
+                    onToggleFav = { lib.toggleFav(it) },
+                    onPlay = { l, i -> player.play(l, i) },
+                )
                     } else {
                         ArtistScreen(
                             artist = a, list = tracks.filter { it.artist == a },
