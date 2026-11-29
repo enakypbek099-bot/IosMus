@@ -122,7 +122,7 @@ private fun PillButton(
 }
 
 @Composable
-private fun TrackRow(
+ fun TrackRow(
     t: Track,
     showDivider: Boolean,
     playing: Boolean,
